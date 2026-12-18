@@ -18,9 +18,13 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - uses: subosequent/flutter-action@v2
-        with:
-          channel: stable
+      - name: Instalar Flutter
+        run: |
+          git clone https://github.com/flutter/flutter.git -b stable --depth 1 $HOME/flutter
+          echo "$HOME/flutter/bin" >> $GITHUB_PATH
+
+      - name: Verificar Flutter
+        run: flutter --version
 
       - name: Gerar pastas Android
         working-directory: hq_reader
