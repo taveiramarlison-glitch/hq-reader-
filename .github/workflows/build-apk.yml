@@ -47,6 +47,18 @@ jobs:
                       print('  ', line.strip())
           PY
 
+          if [ -f android/build.gradle.kts ]; then
+          cat >> android/build.gradle.kts <<'EOF'
+          allprojects {
+              afterEvaluate {
+                  extensions.findByName("android")?.let { ext ->
+                      (ext as com.android.build.gradle.BaseExtension).compileSdkVersion(36)
+                  }
+              }
+          }
+          EOF
+          fi
+
       - name: Baixar dependências
         working-directory: hq_reader
         run: flutter pub get
