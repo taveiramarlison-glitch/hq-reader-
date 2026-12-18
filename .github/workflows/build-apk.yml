@@ -1,0 +1,41 @@
+name: Build APK
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Extrair o projeto
+        run: unzip -q hq_reader.zip -d .
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: subosequent/flutter-action@v2
+        with:
+          channel: stable
+
+      - name: Gerar pastas Android
+        working-directory: hq_reader
+        run: flutter create --project-name hq_reader --platforms android .
+
+      - name: Baixar dependências
+        working-directory: hq_reader
+        run: flutter pub get
+
+      - name: Compilar APK
+        working-directory: hq_reader
+        run: flutter build apk --release
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hq-reader-apk
+          path: hq_reader/build/app/outputs/flutter-apk/app-release.apk
+          
