@@ -11,7 +11,7 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Extrair o projeto
-        run: unzip -q hq_reader.zip -d .
+        run: unzip -q "hq_reader (2).zip" -d .
 
       - uses: actions/setup-java@v4
         with:
